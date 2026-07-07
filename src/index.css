@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F8FAFC;
+  --color-primary: #1E40AF; /* Dark Blue */
+  --color-accent: #EAB308; /* Yellow */
+  --color-secondary: #3B82F6; /* Vibrant Blue */
+  --color-textMain: #0F172A; /* Slate 900 */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --shadow-glow-accent: 0 0 20px rgba(234, 179, 8, 0.25);
+  --shadow-glow-primary: 0 0 20px rgba(30, 64, 175, 0.25);
+  --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+}
+
+@utility glassmorphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+}
+
+@utility glassmorphism-light {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+@utility text-glow-cyan {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+@utility text-glow-purple {
+  text-shadow: 0 0 10px rgba(30, 64, 175, 0.3);
+}
+
+@utility text-gradient-purple-cyan {
+  background: linear-gradient(to right, #1E40AF, #3B82F6, #EAB308);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Global resets and base layout styling */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  cursor: none; /* Hide default cursor for custom cursor */
+}
+
+/* Space Grotesk font utility */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1E40AF 0%, #EAB308 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3B82F6 0%, #EAB308 100%);
+}
+
+/* ThreeJS Canvas styling */
+#three-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Custom styles for animations and cursors */
+.custom-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: #1E40AF;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #EAB308;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.06s ease-out, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hide cursor follower on mobile */
+@media (max-width: 1023px) {
+  body {
+    cursor: auto !important;
+  }
+  .custom-cursor, .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
+/* Cursor Hovering State */
+body.cursor-hover .custom-cursor {
+  width: 14px;
+  height: 14px;
+  background-color: #EAB308;
+}
+
+body.cursor-hover .custom-cursor-follower {
+  width: 50px;
+  height: 50px;
+  border-color: #1E40AF;
+  background-color: rgba(30, 64, 175, 0.05);
+}
+
+/* Hide default cursor on interactive items */
+a, button, input, textarea, select, [role="button"] {
+  cursor: none !important;
+}
+
+/* Project Carousel Custom Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
